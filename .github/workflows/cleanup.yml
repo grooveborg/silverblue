@@ -7,9 +7,11 @@ on:
 jobs:
   delete:
     runs-on: ubuntu-latest
+
     permissions:
       actions: write
-      contents: read
+      packages: write
+
     steps:
       - name: Delete workflow runs
         uses: Mattraks/delete-workflow-runs@v2
@@ -18,9 +20,10 @@ jobs:
           repository: ${{ github.repository }}
           retain_days: 30
           keep_minimum_runs: 6
+
       - name: Delete packages
         uses: actions/delete-package-versions@v5
         with:
           package-name: 'silverblue'
           package-type: 'container'
-          min-versions-to-keep: 10
+          min-versions-to-keep: 3
