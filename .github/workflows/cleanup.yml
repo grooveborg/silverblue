@@ -25,4 +25,4 @@ jobs:
         with:
           package-name: 'silverblue'
           package-type: 'container'
-          min-versions-to-keep: 3
+          min-versions-to-keep: 20
